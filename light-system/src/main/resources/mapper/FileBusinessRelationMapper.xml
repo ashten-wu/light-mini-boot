@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ash.system.mapper.FileBusinessRelationMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.ash.system.entity.FileBusinessRelation">
+        <result column="id" property="id" />
+        <result column="create_time" property="createTime" />
+        <result column="create_by" property="createBy" />
+        <result column="update_time" property="updateTime" />
+        <result column="update_by" property="updateBy" />
+        <result column="deleted" property="deleted" />
+        <result column="file_id" property="fileId" />
+        <result column="attach_guid" property="attachGuid" />
+        <result column="business_tag" property="businessTag" />
+        <result column="business_id" property="businessId" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id,
+        create_time,
+        create_by,
+        update_time,
+        update_by,
+        deleted,
+        file_id,
+        attach_guid,
+        business_tag,
+        business_id
+    </sql>
+
+</mapper>

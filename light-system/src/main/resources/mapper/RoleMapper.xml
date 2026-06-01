@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ash.system.mapper.RoleMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.ash.system.entity.Role">
+        <result column="id" property="id" />
+        <result column="create_time" property="createTime" />
+        <result column="create_by" property="createBy" />
+        <result column="update_time" property="updateTime" />
+        <result column="update_by" property="updateBy" />
+        <result column="deleted" property="deleted" />
+        <result column="name" property="name" />
+        <result column="code" property="code" />
+        <result column="enabled" property="enabled" />
+        <result column="desc" property="desc" />
+    </resultMap>
+
+    <!-- RoleSimple 对象映射 -->
+    <resultMap id="RoleSimpleVoResultMap" type="com.ash.system.pojo.vo.RoleSimpleVO">
+        <result column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="code" property="code" />
+        <collection property="menus" column="id"
+                    select="com.ash.system.mapper.RoleMenuMapper.selectMenuByRoleId" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id,
+        create_time,
+        create_by,
+        update_time,
+        update_by,
+        deleted,
+        `name`,
+        `code`,
+        enabled,
+        `desc`
+    </sql>
+
+    <!-- 根据角色ID集合查询角色信息 -->
+    <select id="selectRoleSimpleByIds" resultMap="RoleSimpleVoResultMap" >
+        SELECT id, name, code FROM sys_role
+        WHERE id IN
+        <foreach item="roleId" collection="roleIds" open="(" separator="," close=")">
+            #{roleId}
+        </foreach>
+        AND deleted = 0 AND enabled = 1
+    </select>
+
+    <!-- 根据角色ID查询角色信息 -->
+    <select id="selectRoleSimpleById" resultMap="RoleSimpleVoResultMap" >
+        SELECT id, name, code FROM sys_role
+        WHERE id = #{roleId} AND deleted = 0 AND enabled = 1
+    </select>
+
+</mapper>

@@ -1,0 +1,53 @@
+server:
+  servlet:
+    context-path: /light
+  port: 8083
+
+spring:
+  profiles:
+    active: @profiles.active@
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB #单个文件的最大大小限制为10MB
+      max-request-size: 20MB #整个请求体的最大大小限制为20MB，包括所有文件和其他表单字段
+
+light:
+  web:
+    enable-log: true
+    ignore-path:
+      - /swagger/**
+      - /webjars/**
+      - /v2/**
+      - /swagger-resources/**
+      - /doc.html
+      - /favicon.ico
+      - /auth/login/**
+      - /druid/**
+      - /file/view/**
+      - /fileInfo/download/**
+
+sa-token:
+  # token 名称（同时也是 cookie 名称）
+  token-name: Authorization
+  # token 有效期（单位：秒） 默认30天，-1 代表永久有效
+  timeout: 86400
+  # token 最低活跃频率（单位：秒）
+  # 如果 token 超过此时间没有访问系统就会被冻结，默认-1 代表不限制，永不冻结
+  active-timeout: -1
+  # 是否允许同一账号多地同时登录
+  # 默认为 true 时允许一起登录, 为 false 时新登录挤掉旧登录
+  is-concurrent: true
+  # 在多人登录同一账号时，是否共用一个 token
+  # 默认为 true 时所有登录共用一个 token, 为 false 时每次登录新建一个 token
+  is-share: true
+  # token 风格，默认可取值：uuid
+  # 其他值：simple-uuid、random-32、random-64、random-128、tik）
+  token-style: uuid
+  # 是否输出操作日志
+  is-log: false

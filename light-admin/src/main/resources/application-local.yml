@@ -1,0 +1,97 @@
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3307/light_boot?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+
+    druid:
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        # 排除一些不必要的url
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: admin
+        login-password: 123456
+
+      filter:
+        stat:
+          db-type: mysql
+          enabled: true
+          log-slow-sql: true
+          slow-sql-millis: 2000
+
+  redis:
+    host: localhost
+    port: 6379
+    database: 2
+    password: 123456
+    jedis:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+  cache:
+    type: redis
+
+  # 工作流引擎配置
+  activiti:
+    database-schema-update: true
+    history-level: audit
+    process-definition-location-prefix: classpath:processes/
+
+mybatis-plus:
+  configuration:
+    #log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    root: info
+    com.ash: @logging.level@
+
+light:
+  upload:
+    # 上传存储的路径
+    dir: D:/docker-work/light-boot/upload
+    # 允许上传的文件扩展名
+    allow-type:
+      - jpg
+      - jpeg
+      - png
+      - pdf
+
+    # 是否开启远程服务上传
+    enable-remote: false
+
+    # 开启远程服务才需要配置
+    oss:
+      # 阿里云相关配置
+      endpoint: https://oss-cn-shenzhen.aliyuncs.com
+      accessKeyId: your-access-key-id-here
+      secretAccessKey: your-access-key-secret-here
+      bucket: my-bucket
+
+# 微信小程序配置
+wx:
+  miniapp:
+    config:
+      appid: xxxxxxx
+      secret: xxxxxxxxxxxxx
+  open:
+    config:
+      appid: xxxxxxx
+      secret: xxxxxxxxxxxxx
+      redirect-url: "https://www.yourdomain.com/callback/wechat" # 必须与开放平台配置一致
+
